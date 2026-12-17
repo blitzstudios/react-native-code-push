@@ -88,6 +88,13 @@
  */
 + (BOOL)isPendingUpdate:(NSString*)packageHash;
 
+/*
+ * This method checks whether a package was installed for the given
+ * binary bundle, by its modified date and the app version. CodePush
+ * only loads a package that passes it.
+ */
++ (BOOL)isPackage:(NSDictionary *)packageMetadata forBinaryBundleURL:(NSURL *)binaryBundleURL;
+
 // The below methods are only used during tests.
 + (BOOL)isUsingTestConfiguration;
 + (void)setUsingTestConfiguration:(BOOL)shouldUseTestConfiguration;
